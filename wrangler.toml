@@ -1,0 +1,7 @@
+name = "selva-website"
+main = "src/worker.js"
+compatibility_date = "2026-02-22"
+
+[assets]
+directory = "./dist"
+binding = "LOCAL_ASSETS"
