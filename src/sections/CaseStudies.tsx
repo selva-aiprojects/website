@@ -5,7 +5,7 @@ const work = [
     number: '01',
     category: 'Alcatel-Lucent Enterprise · GenAI',
     title: 'Bringing enterprise AI assistants into production',
-    description: 'Built the delivery team and led two production assistants: a Technical Help Bot and an Engineer Assist copilot in Salesforce. The work included agentic GraphRAG, model evaluation, security, and release governance.',
+    description: 'Built the delivery team and led two production assistants: a Technical Help Bot and an Engineer Assist copilot in Salesforce. The résumé reports 40+ workflows automated and a 35% reduction in LLM error rates across production work.',
     tags: ['GraphRAG', 'AWS Bedrock', 'LLMOps'],
     image: '/images/enterprise_ai_flow_3d_v2_1773412374156.png',
     imageAlt: 'Abstract visualization representing enterprise AI workflows',
@@ -32,7 +32,7 @@ const work = [
     number: '04',
     category: 'NHS UK · Healthcare platforms',
     title: 'Supporting connected digital care',
-    description: 'Led EHR/EPR Care Management product development and delivered healthcare platforms with HL7/FHIR interoperability, workflow automation, and performance reporting.',
+    description: 'Led five years of NHS EHR/EPR Care Management product development and delivered Dental Connect with HL7/FHIR interoperability, CI/CD automation, and performance reporting.',
     tags: ['EHR / EPR', 'HL7 / FHIR', 'Healthcare'],
     image: '/images/healthcare_clinical_intelligence_3d_v2_1773412422780.png',
     imageAlt: 'Abstract visualization representing clinical intelligence',
@@ -60,6 +60,10 @@ export default function CaseStudies() {
           </article>)}
         </div>
         <a href="#contact" className="text-link mt-8">Have a challenge in mind? Let’s talk <ArrowUpRight size={16} /></a>
+        <div className="mt-12 border-t border-prof-border pt-6">
+          <p className="text-xs font-semibold uppercase tracking-[.12em] text-prof-text-dim">Other engagements</p>
+          <p className="mt-3 text-sm leading-6 text-prof-slate">HDFC Bank · IDFC FIRST Bank · YES BANK · Deloitte Omnia · Flattrade · JPMorgan Chase · US Department of Transportation</p>
+        </div>
       </div>
     </section>
   );

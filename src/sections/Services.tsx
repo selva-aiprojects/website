@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 
 const expertise = [
-  { index: '01', title: 'Technology leadership', description: 'Executive guidance, technology roadmaps, architecture reviews, and support for teams navigating important decisions.' },
+  { index: '01', title: 'Technology leadership', description: 'Executive stakeholder engagement, technical discovery, architecture reviews, and solution proposals that connect delivery plans to business goals.' },
   { index: '02', title: 'AI strategy & delivery', description: 'Opportunity assessment, responsible AI foundations, and practical paths from experimentation into production.' },
   { index: '03', title: 'Cloud & modernization', description: 'Platform strategy, legacy modernization, operating model improvements, and reliable delivery practices.' },
 ];

@@ -47,11 +47,21 @@ export default function Resume() {
           <div><p className="section-kicker">Experience</p><h2 className="section-title mt-4">A career built across change.</h2></div>
           <a href="/docs/CV_Selvakumar_2026.pdf" target="_blank" rel="noreferrer" className="button-secondary"><ArrowDownToLine size={16} /> Download résumé</a>
         </div>
+        <div className="resume-impact mt-10 grid gap-6 border-y border-prof-border py-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">100+</p><p className="mt-1 text-xs leading-5 text-prof-text-dim">Engineers led globally</p></div>
+          <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">$10M+</p><p className="mt-1 text-xs leading-5 text-prof-text-dim">AI and cloud portfolio delivered</p></div>
+          <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">$3.2M+</p><p className="mt-1 text-xs leading-5 text-prof-text-dim">Cost optimization</p></div>
+          <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">11+ years</p><p className="mt-1 text-xs leading-5 text-prof-text-dim">Presales and solutioning</p></div>
+        </div>
         <div className="mt-12 max-w-4xl divide-y divide-prof-border border-y border-prof-border">
           {experience.map((item) => <article key={item.period} className="experience-row grid gap-2 py-6 sm:grid-cols-[190px_1fr] sm:gap-8">
             <p className="text-sm font-medium text-prof-blue">{item.period}</p>
             <div><h3 className="text-lg font-semibold tracking-tight text-prof-navy">{item.title}</h3><p className="mt-1 text-sm font-medium text-prof-slate">{item.company}</p><p className="mt-3 text-sm leading-6 text-prof-text-dim">{item.description}</p></div>
           </article>)}
+        </div>
+        <div className="mt-10 grid max-w-4xl gap-5 border-t border-prof-border pt-7 md:grid-cols-[190px_1fr] md:gap-8">
+          <p className="text-sm font-medium text-prof-blue">Education & credentials</p>
+          <div><p className="text-sm font-semibold text-prof-navy">MCA · May 2011</p><p className="mt-2 text-sm leading-6 text-prof-text-dim">Azure Solutions Architect Expert · GenAI Engineering · Snowflake Discover AI · PMP · Certified Scrum Master · ITIL Foundation V4</p></div>
         </div>
       </div>
     </section>
