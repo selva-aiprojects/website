@@ -6,9 +6,7 @@ import './App.css';
 // Sections
 import Navigation from './sections/Navigation';
 import Hero from './sections/Hero';
-import Platforms from './sections/Platforms';
-import Architecture from './sections/Architecture';
-import RAGPipeline from './sections/RAGPipeline';
+import Services from './sections/Services';
 import CaseStudies from './sections/CaseStudies';
 import About from './sections/About';
 import Resume from './sections/Resume';
@@ -35,11 +33,9 @@ function App() {
       {/* Main content */}
       <main className="relative">
         <Hero />
-        <Platforms />
-        <Architecture />
-        <RAGPipeline />
-        <CaseStudies />
         <About />
+        <CaseStudies />
+        <Services />
         <Resume />
         <Contact />
       </main>

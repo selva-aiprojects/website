@@ -1,144 +1,37 @@
-import { useEffect, useRef } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Terminal, Brain, Code, Award, Shield, Cpu } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 
-gsap.registerPlugin(ScrollTrigger);
-
-const strengths = [
-  {
-    icon: Brain,
-    title: 'Executive Vision',
-    description: 'Bridging the gap between high-level business objectives and complex AI engineering reality.',
-    color: 'text-prof-blue',
-    bg: 'bg-prof-blue/5'
-  },
-  {
-    icon: Code,
-    title: 'Architectural Mastery',
-    description: 'Expertise in full-stack orchestration, from React frontends to robust Python/Go AI services.',
-    color: 'text-prof-navy',
-    bg: 'bg-prof-navy/5'
-  },
-  {
-    icon: Shield,
-    title: 'Compliance-First',
-    description: 'Deep specialization in BFSI and Healthcare standards, ensuring audit-ready AI implementations.',
-    color: 'text-prof-blue',
-    bg: 'bg-prof-blue/5'
-  },
-  {
-    icon: Cpu,
-    title: 'Agentic Systems',
-    description: 'Building autonomous, self-healing agentic workflows using LangGraph and advanced MLOps.',
-    color: 'text-prof-navy',
-    bg: 'bg-prof-navy/5'
-  },
+const principles = [
+  { number: '01', title: 'Start with the outcome', copy: 'Connect technology decisions to the people, services, and business goals they need to support.' },
+  { number: '02', title: 'Build for trust', copy: 'Put security, governance, and operational realities into the design from the beginning.' },
+  { number: '03', title: 'Make change sustainable', copy: 'Bring teams along and leave behind systems they can understand, run, and improve.' },
 ];
 
 export default function About() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    if (!section) return;
-
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        '.about-card',
-        { y: 30, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          stagger: 0.1,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: section,
-            start: 'top 80%',
-          },
-        }
-      );
-    }, section);
-
-    return () => ctx.revert();
-  }, []);
-
   return (
-    <section ref={sectionRef} id="about" className="relative w-full py-28 bg-prof-bg overflow-hidden border-t border-prof-border/50">
-      <div className="absolute inset-0 blueprint-grid opacity-[0.04] pointer-events-none" />
-
-      <div className="relative w-full px-6 lg:px-12 xl:px-24 max-w-[1600px] mx-auto">
-        <div className="grid lg:grid-cols-12 gap-20 items-center">
-
-          {/* Left Content */}
-          <div className="lg:col-span-7 space-y-12 order-2 lg:order-1">
-            <div className="space-y-8">
-              <div className="inline-flex items-center gap-3 px-4 py-2 border border-prof-border bg-white rounded-xl shadow-sm">
-                <Terminal className="h-4 w-4 text-prof-blue" />
-                <span className="text-[10px] text-prof-navy font-black uppercase tracking-[0.25em]">Technical Profile</span>
-              </div>
-
-              <h2 className="text-5xl lg:text-7xl font-black text-prof-navy leading-[1.1] tracking-tight">
-                Engineering Integrity <span className="text-prof-blue">Since 1999</span>
-              </h2>
-
-              <p className="text-xl text-prof-text-dim leading-relaxed font-medium max-w-2xl">
-                With over <span className="text-prof-navy font-bold">25 years of linear progression</span> in systems engineering,
-                I deliver the technical gravitas required for enterprise-scale transformation.
-                My focus is architecting AI systems that don't just predict, but truly reason and orchestrate.
-              </p>
-            </div>
-
-            <div className="grid sm:grid-cols-2 gap-8">
-              {strengths.map((str) => (
-                <div key={str.title} className="about-card p-8 bg-white border border-prof-border rounded-3xl transition-all hover:border-prof-blue hover:shadow-2xl hover:shadow-prof-navy/5 duration-500">
-                  <div className={`w-14 h-14 ${str.bg} ${str.color} rounded-2xl flex items-center justify-center mb-6`}>
-                    <str.icon size={26} />
-                  </div>
-                  <h4 className="font-black text-xl text-prof-navy mb-3 tracking-tight">{str.title}</h4>
-                  <p className="text-base text-prof-text-dim leading-relaxed font-medium">{str.description}</p>
-                </div>
-              ))}
-            </div>
+    <section id="about" className="section-space border-t border-prof-border bg-white">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-[.8fr_1.2fr] lg:gap-24 lg:px-10">
+        <div>
+          <p className="section-kicker">A little about me</p>
+          <h2 className="section-title mt-5">Technology is a people business.</h2>
+          <a href="#resume" className="text-link mt-7">More about my experience <ArrowUpRight size={16} /></a>
+        </div>
+        <div>
+          <p className="section-lead">For more than 21 years, I’ve worked across enterprise technology, healthcare, financial services, and digital transformation. My work spans the full journey: setting direction, shaping architecture, and helping teams deliver systems that stand up in the real world.</p>
+          <p className="mt-5 text-base leading-7 text-prof-text-dim">Today, I focus on the practical application of AI alongside the platforms, data, and operating models that make it useful. I value clear thinking, honest trade-offs, and progress that lasts beyond the launch.</p>
+          <div className="mt-10 grid gap-6 border-t border-prof-border pt-7 sm:grid-cols-3">
+            <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">21+ years</p><p className="mt-1 text-sm text-prof-text-dim">Across technology and transformation</p></div>
+            <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">People first</p><p className="mt-1 text-sm text-prof-text-dim">Leadership grounded in collaboration</p></div>
+            <div><p className="text-2xl font-semibold tracking-tight text-prof-navy">Chennai, India</p><p className="mt-1 text-sm text-prof-text-dim">Working across teams and markets</p></div>
           </div>
-
-          {/* Right Visual */}
-          <div className="lg:col-span-5 relative order-1 lg:order-2">
-            <div className="absolute -inset-10 bg-prof-blue/5 blur-[120px] rounded-full pointer-events-none" />
-
-            <div className="relative rounded-[48px] overflow-hidden border-[12px] border-white shadow-2xl shadow-prof-navy/10 ring-1 ring-prof-border">
-              <img
-                src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1974&auto=format&fit=crop"
-                alt="Architecture Planning"
-                className="w-full aspect-[4/5] object-cover contrast-[1.05] grayscale-[0.2] hover:grayscale-0 transition-all duration-1000 transform hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-prof-navy/80 via-transparent to-transparent opacity-80" />
-
-              <div className="absolute bottom-10 left-10 right-10 p-8 bg-white/10 backdrop-blur-2xl border border-white/20 rounded-[32px]">
-                <div className="flex items-center gap-6">
-                  <div className="w-16 h-16 bg-white rounded-2xl flex items-center justify-center text-prof-navy shadow-xl">
-                    <Award size={32} />
-                  </div>
-                  <div>
-                    <p className="text-white text-2xl font-black leading-tight">Expert Execution</p>
-                    <p className="text-white/60 text-xs mt-1 font-mono font-black tracking-[0.3em] uppercase">Enterprise Standard</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Floating Blueprint Detail */}
-            <div className="absolute -top-6 -right-6 p-6 bg-prof-navy rounded-3xl border border-white/10 shadow-3xl animate-float">
-              <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-xl bg-white/10 flex items-center justify-center text-white">
-                  <Shield size={20} />
-                </div>
-                <span className="text-xs font-mono font-bold text-white uppercase tracking-widest leading-none">Hardened Mesh</span>
-              </div>
-            </div>
-          </div>
-
+        </div>
+      </div>
+      <div className="mx-auto mt-20 max-w-7xl border-t border-prof-border px-6 pt-12 lg:px-10">
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div><p className="section-kicker">How I work</p><h3 className="mt-3 text-2xl font-semibold tracking-tight text-prof-navy">Thoughtful change, delivered well.</h3></div>
+          <p className="max-w-md text-sm leading-6 text-prof-text-dim">A balance of strategic perspective, technical depth, and practical execution.</p>
+        </div>
+        <div className="grid gap-7 md:grid-cols-3">
+          {principles.map((item) => <article key={item.number} className="principle-card"><span className="text-xs font-semibold tracking-[.14em] text-prof-blue">{item.number}</span><h4 className="mt-5 text-lg font-semibold text-prof-navy">{item.title}</h4><p className="mt-2 text-sm leading-6 text-prof-text-dim">{item.copy}</p></article>)}
         </div>
       </div>
     </section>
