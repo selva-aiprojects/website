@@ -1,36 +1,41 @@
 import { ArrowDownRight, ArrowUpRight } from 'lucide-react';
 
-const focusAreas = ['21+ years experience', 'Enterprise AI', 'Cloud & platforms'];
+const highlights = [
+  { value: '21+', label: 'years in technology' },
+  { value: '100+', label: 'engineers led globally' },
+  { value: '$10M+', label: 'AI & cloud portfolio' },
+];
 
 export default function Hero() {
   return (
     <section id="home" className="hero-section relative overflow-hidden">
       <div className="hero-grid" aria-hidden="true" />
-      <div className="relative mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pb-20 pt-32 sm:pb-28 sm:pt-40 lg:grid-cols-[1.2fr_.8fr] lg:gap-20 lg:px-10">
-        <div className="min-w-0 max-w-3xl">
-          <p className="section-kicker"><span className="kicker-dot" /> Enterprise AI solution architect</p>
-          <h1 className="hero-title mt-6">
-            Helping organizations make <span>technology work</span> for people.
+      <div className="hero-orbit" aria-hidden="true" />
+      <div className="relative mx-auto grid min-h-[calc(100vh-68px)] max-w-7xl items-center gap-14 px-6 pb-16 pt-32 sm:pb-20 sm:pt-36 lg:grid-cols-[1.45fr_.55fr] lg:gap-10 lg:px-10">
+        <div className="hero-main min-w-0">
+          <p className="hero-kicker"><span /> Enterprise AI <i>·</i> Cloud <i>·</i> Data</p>
+          <h1 className="hero-title mt-8">
+            <span>Architecting</span>
+            <span className="hero-title-accent">Autonomous</span>
+            <span>Intelligence</span>
           </h1>
-          <p className="hero-intro mt-7">
-            I’m Selvakumar Balakrishnan. I work with teams to modernize platforms, apply AI responsibly, and turn ambitious change into dependable results.
+          <p className="hero-intro mt-8">
+            I’m Selvakumar Balakrishnan, an Enterprise AI Solution Architect. I bring knowledge, cloud, and data together—and lead the hard work of turning an ambitious idea into a governed, production-ready system.
           </p>
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <a href="#contact" className="button-primary">Let’s talk <ArrowUpRight size={17} /></a>
-            <a href="#work" className="button-secondary">View selected work <ArrowDownRight size={17} /></a>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#work" className="hero-button-primary">Explore selected work <ArrowUpRight size={17} /></a>
+            <a href="#about" className="hero-button-secondary">My approach <ArrowDownRight size={16} /></a>
           </div>
-          <div className="mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-prof-border pt-5 text-sm text-prof-slate">
-            {focusAreas.map((area) => <span key={area} className="flex items-center gap-2"><span className="h-1.5 w-1.5 rounded-full bg-prof-blue" />{area}</span>)}
-          </div>
+          <p className="hero-location mt-8">Enterprise AI Solution Architect <span>·</span> Chennai, India</p>
         </div>
 
-        <div className="hero-aside mx-auto w-full max-w-md">
-          <p className="section-kicker">Experience across</p>
-          <p className="hero-aside-text mt-5">Healthcare, BFSI, insurance, energy, and enterprise SaaS.</p>
-          <div className="my-7 h-px w-full bg-prof-border" />
-          <p className="text-sm leading-6 text-prof-text-dim">From enterprise architecture and cloud modernization to production GenAI delivery.</p>
-          <p className="mt-5 text-xs font-medium uppercase tracking-[.12em] text-prof-slate">Based in Chennai, India</p>
-        </div>
+        <aside className="hero-highlights" aria-label="Career highlights">
+          {highlights.map((item, index) => <div key={item.label} className="hero-highlight">
+            <span className="hero-highlight-index">0{index + 1}</span>
+            <div><p className="hero-highlight-value">{item.value}</p><p className="hero-highlight-label">{item.label}</p></div>
+          </div>)}
+          <p className="hero-highlight-note">Building the systems, teams, and trust behind enterprise AI.</p>
+        </aside>
       </div>
     </section>
   );
